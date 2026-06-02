@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重生到明朝</title>
+<style>
+:root{--g:#c9a96e;--gd:#8b6914;--r:#8b2500;--rl:#c4412a;--c:#f5f0e8;--i:#2c2416;--il:#5c4c32;--p:#faf6ed;--pd:#e8dcc8;--b:#c4a97d;--up:#1a6b3c;--down:#8b1a1a;--neutral:#5c4c32}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"STSong","SimSun","Noto Serif SC","KaiTi",serif;background:linear-gradient(135deg,#3c1f0a 0%,#5c3826 30%,#2c1810 70%,#1a0e08 100%);background-attachment:fixed;min-height:100vh;color:var(--i);display:flex;justify-content:center;align-items:flex-start;padding:20px}
+#app{width:100%;max-width:920px}
+.panel{background:linear-gradient(180deg,var(--p) 0%,var(--pd) 100%);border:3px solid var(--b);border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,0.4),0 0 0 8px rgba(201,169,110,0.08),inset 0 1px 0 rgba(255,255,255,0.3);padding:36px 32px;position:relative;overflow:hidden;margin-bottom:20px}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gd),var(--g),var(--gd))}
+.btn{display:inline-block;padding:12px 32px;border:2px solid var(--gd);background:linear-gradient(180deg,var(--c) 0%,var(--pd) 100%);color:var(--i);font-family:inherit;font-size:17px;cursor:pointer;border-radius:6px;transition:all 0.2s;letter-spacing:2px}
+.btn:hover{background:linear-gradient(180deg,var(--g) 0%,var(--gd) 100%);color:var(--c);border-color:var(--gd);box-shadow:0 4px 16px rgba(201,169,110,0.3);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(180deg,var(--rl) 0%,var(--r) 100%);border-color:var(--r);color:var(--c)}
+.btn.primary:hover{box-shadow:0 4px 20px rgba(139,37,0,0.4)}
+.btn.small{padding:8px 18px;font-size:14px;letter-spacing:1px}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none!important}
+.title-screen{text-align:center}
+.title-ornament{font-size:48px;color:var(--gd);margin-bottom:4px;letter-spacing:8px;opacity:0.6}
+.game-title{font-size:42px;color:var(--r);margin-bottom:8px;letter-spacing:6px;font-weight:bold}
+.game-subtitle{font-size:15px;color:var(--il);margin-bottom:36px;letter-spacing:4px}
+.divider{width:80px;height:2px;background:var(--g);margin:0 auto 36px;opacity:0.5}
+.game-desc{font-size:14px;color:var(--il);line-height:2;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto}
+.char-card{text-align:center}
+.char-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--g) 0%,var(--gd) 100%);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--c);box-shadow:0 4px 16px rgba(139,105,20,0.3);border:3px solid var(--g)}
+.char-name{font-size:32px;color:var(--i);letter-spacing:3px;margin-bottom:4px}
+.char-code{font-size:12px;color:var(--il);background:var(--pd);display:inline-block;padding:3px 12px;border-radius:3px;letter-spacing:1px;margin-bottom:8px}
+.char-code-hint{font-size:11px;color:var(--il);opacity:0.7;margin-bottom:16px}
+.char-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;max-width:420px;margin:0 auto 16px;text-align:left}
+.char-info-item{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dotted var(--b)}
+.char-info-item .label{color:var(--il)}.char-info-item .value{color:var(--i);font-weight:bold}
+.char-bio{background:rgba(201,169,110,0.08);border-left:3px solid var(--g);padding:12px 16px;margin:16px auto;max-width:520px;text-align:left;font-size:14px;line-height:1.8;color:var(--il);border-radius:0 6px 6px 0}
+.status-panel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px auto;max-width:520px}
+.status-item{background:rgba(201,169,110,0.08);padding:10px 6px;border-radius:6px;text-align:center;transition:all 0.4s}
+.status-item .s-icon{font-size:20px;margin-bottom:2px}
+.status-item .s-label{font-size:10px;color:var(--il);margin-bottom:2px}
+.status-item .s-value{font-size:16px;font-weight:bold}
+.status-item.positive .s-value{color:var(--up)}
+.status-item.negative .s-value{color:var(--down)}
+.status-item.neutral .s-value{color:var(--neutral)}
+.transformation{background:rgba(139,37,0,0.04);padding:12px 16px;margin:10px auto;max-width:520px;text-align:left;font-size:13px;line-height:1.8;color:var(--i);border-radius:0 6px 6px 0;animation:fadeIn 0.6s ease;position:relative}
+.transformation.major{border-left:4px solid var(--r);background:rgba(139,37,0,0.06)}
+.transformation.minor{border-left:3px solid var(--g)}
+.transformation.negative{border-left:4px solid #555;background:rgba(0,0,0,0.04)}
+.transformation .tf-meta{font-size:10px;color:var(--il);opacity:0.6;margin-top:6px}
+.transformation .tf-impact{font-size:10px;font-weight:bold;margin-top:2px}
+.tf-impact.good{color:var(--up)}.tf-impact.bad{color:var(--down)}.tf-impact.mixed{color:var(--neutral)}
+.status-change-tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;margin-left:4px;vertical-align:middle}
+.status-change-tag.good{background:rgba(26,107,60,0.15);color:var(--up);border:1px solid rgba(26,107,60,0.3)}
+.status-change-tag.bad{background:rgba(139,26,26,0.1);color:var(--down);border:1px solid rgba(139,26,26,0.3)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.draw-lotus{width:160px;height:160px;border:4px solid var(--g);border-radius:50%;margin:20px auto;position:relative;animation:spin 2s linear infinite;display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--gd)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qa{margin-top:24px;padding-top:20px;border-top:1px solid var(--b)}
+.qa input{padding:10px 16px;border:2px solid var(--b);border-radius:6px;font-family:inherit;font-size:14px;width:280px;background:var(--c);color:var(--i);letter-spacing:1px}
+.qa input:focus{outline:none;border-color:var(--gd)}
+.qa-flex{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.qr{margin-top:16px;padding:20px;background:rgba(201,169,110,0.06);border-radius:6px;text-align:left;animation:fadeIn 0.4s ease}
+.qr h4{color:var(--r);font-size:18px;margin-bottom:8px;letter-spacing:2px}
+.relation-tag{display:inline-block;padding:4px 10px;background:var(--g);color:var(--c);border-radius:3px;font-size:12px;margin:2px}
+.relation-tag.strong{background:var(--r)}
+.rlist{margin:12px 0}
+.rlist li{padding:6px 0;border-bottom:1px dotted rgba(196,169,125,0.3);font-size:14px;line-height:1.7;list-style:none}
+.rlist li::before{content:'▸ ';color:var(--gd)}
+.sbox{background:rgba(139,37,0,0.05);border-left:3px solid var(--r);padding:12px 16px;margin:12px 0;border-radius:0 6px 6px 0;font-size:14px;line-height:1.8;color:var(--i)}
+.cbar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--il)}
+.vis-container{margin-top:24px;padding-top:20px;border-top:1px solid var(--b)}
+.vis-container h3{text-align:center;color:var(--i);margin-bottom:16px;letter-spacing:2px}
+.vis-container svg{width:100%;background:rgba(255,255,255,0.3);border-radius:6px;max-height:500px;overflow:auto}
+.nb{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.ht{font-size:12px;color:var(--il);text-align:center;margin-top:12px;opacity:0.6}
+.char-lookup{margin-top:8px}
+.char-lookup summary{cursor:pointer;color:var(--gd);font-size:14px;padding:4px 0}
+.char-lookup .content{margin-top:8px;padding:12px;background:rgba(0,0,0,0.03);border-radius:4px;font-size:13px;line-height:1.7}
+.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;text-align:center}
+.ws-item{background:rgba(201,169,110,0.08);padding:12px 8px;border-radius:6px}
+.ws-item .num{font-size:28px;color:var(--r);font-weight:bold}
+.ws-item .lbl{font-size:11px;color:var(--il);margin-top:4px}
+.tf-summary{margin-top:8px;font-size:12px;color:var(--il);text-align:center;font-style:italic}
+.fortune-flash{animation:flash 0.8s ease 3}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:0.3}}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--c);border-radius:3px}::-webkit-scrollbar-thumb{background:var(--b);border-radius:3px}
+@media(max-width:600px){.panel{padding:24px 16px}.game-title{font-size:30px;letter-spacing:3px}.char-name{font-size:26px}.char-info-grid{grid-template-columns:1fr}.ws{grid-template-columns:1fr 1fr}.status-panel{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body><div id="app"></div>
+<script>
+const S={screen:'title',mc:null,drawn:false,kr:[],vc:[],qr:null,tf:[],status:{fortune:0,danger:0,influence:0,freedom:0},originalClass:'',classHistory:[]};
+
+// ===== 80角色池（略，与v4完全相同） =====
+const CP=[
+  {id:"ZS001",n:"朱常洵",age:38,g:"男",l:"河南洛阳",c:"宗室",j:"福王",av:"👑",clan:"朱氏宗室",gen:8,w:1,b:"万历第三子，封福王，藩洛阳。国本之争打了十五年，他最终没能继承大统。就藩时赐庄田四万顷，洛阳百姓说：福王府的银子比洛阳城的砖还多。",fam:[]},
+  {id:"ZS002",n:"朱载堉",age:62,g:"男",l:"河南怀庆",c:"宗室",j:"郑王世子",av:"🎵",clan:"朱氏宗室",gen:9,w:1,b:"朱元璋九世孙，主动放弃王位。十五年不下楼，用算盘打出了十二平均律。有人叫他明朝达芬奇，他说：我不是天才，我只是不想当王爷。",fam:[{t:"ZS003",r:"族叔祖"}]},
+  {id:"ZS003",n:"朱识𬭎",age:28,g:"男",l:"山西太原",c:"宗室",j:"奉国中尉",av:"🍂",clan:"朱氏宗室",gen:11,w:1,b:"宗室最低一级，岁禄二百石。太原一府八百多位宗亲这点钱早已入不敷出。他靠在王府教书糊口。偶尔有人叫他殿下，他觉得扎耳朵。",fam:[{t:"ZS002",r:"族曾孙"}]},
+  {id:"ZS004",n:"朱由检",age:17,g:"男",l:"北京",c:"宗室",j:"信王",av:"👤",clan:"朱氏宗室",gen:16,w:1,b:"崇祯登基前。万历之孙天启之弟。在信王府踱步——哥哥的江山正被魏忠贤蚕食，他什么都知道什么都不能说。",fam:[]},
+  {id:"XQ001",n:"徐鹏举",age:45,g:"男",l:"南直隶凤阳",c:"勋戚",j:"魏国公",av:"⚔️",clan:"徐氏勋",gen:7,b:"中山王徐达第七世孙，袭爵魏国公，提督南京操江。祖上荣光太盛他喘不过气。每次朝觐皇帝都提中山王当年。",fam:[]},
+  {id:"XQ002",n:"张溶",age:34,g:"男",l:"河南永城",c:"勋戚",j:"英国公",av:"🏰",clan:"张氏勋",gen:8,b:"靖难功臣张玉之后。京师三大营缺额达六成，每次检阅从街上临时雇人充数。整个京城都知道只有皇帝不知道。",fam:[]},
+  {id:"XQ003",n:"李璇",age:22,g:"女",l:"北京",c:"勋戚",j:"武清侯之女",av:"🌸",clan:"李氏外戚",gen:1,b:"外戚李家大小姐。在皇城根下长大。今年家里议亲，候选名单上最远的也只是通州知州公子。她偷偷养了一只叫天涯的猫。",fam:[]},
+  {id:"XQ004",n:"郑国泰",age:55,g:"男",l:"北京",c:"勋戚",j:"都督同知",av:"🎖️",clan:"郑氏外戚",gen:1,b:"万历宠妃郑贵妃之弟。国本之争郑家押注福王赌输了。新君登基后每天担心清算。府里幕僚走了一半，剩下的一半教他抄佛经。",fam:[]},
+  {id:"JS001",n:"沈一贯",age:58,g:"男",l:"浙江鄞县",c:"缙绅",j:"内阁首辅",av:"📜",clan:"沈氏浙",gen:6,b:"万历二十九年入阁。最擅长和稀泥。皇帝二十年不上朝言官每天上疏骂人，他夹在中间当和事佬。同僚背后叫他沈甘草。",fam:[{t:"SG008",r:"族弟"}]},
+  {id:"JS002",n:"顾宪成",age:52,g:"男",l:"南直隶无锡",c:"缙绅",j:"削籍乡绅",av:"🏫",clan:"顾氏",gen:5,b:"万历八年进士被削籍。回无锡重修东林书院。风声雨声读书声声声入耳家事国事天下事事事关心这副对联至今刻在门上。",fam:[]},
+  {id:"JS003",n:"袁可立",age:41,g:"男",l:"河南睢州",c:"缙绅",j:"登莱巡抚",av:"🗡️",clan:"袁氏",gen:5,b:"万历十七年进士。别人当巡抚捞银子，他当巡抚造大炮。登莱水师成了明朝最精锐的海上力量。不站东林也不站阉党。",fam:[]},
+  {id:"JS004",n:"赵南星",age:68,g:"男",l:"北直隶高邑",c:"缙绅",j:"吏部尚书",av:"⚖️",clan:"赵氏",gen:6,b:"东林三君之一。锐意澄清铨政得罪魏忠贤。每天上朝前跟老妻说：今天可能回不来。老妻回：回不来我给你收尸。",fam:[]},
+  {id:"JS005",n:"钱谦益",age:36,g:"男",l:"南直隶常熟",c:"缙绅",j:"翰林院编修",av:"📖",clan:"钱氏",gen:4,b:"万历三十八年探花。绛云楼孤本让天下读书人眼红。文章写得漂亮官做得一般。有人说他太爱惜羽毛他说还没等到风口。",fam:[]},
+  {id:"JS006",n:"杨涟",age:44,g:"男",l:"湖广应山",c:"缙绅",j:"左副都御史",av:"🔥",clan:"杨氏",gen:5,b:"天启四年上二十四罪疏弹劾魏忠贤。同僚劝他三思他反问：三思之后良心还剩几分？奏疏送他进诏狱。",fam:[]},
+  {id:"JS007",n:"张溥",age:28,g:"男",l:"南直隶太仓",c:"缙绅",j:"复社盟主",av:"🏛️",clan:"张氏苏",gen:4,b:"崇祯四年进士复社创始人。虎丘三次大会最盛时数千士子云集。朝廷告他结党他答天下士子相会论文何党之有。",fam:[]},
+  {id:"JS008",n:"刘宗周",age:60,g:"男",l:"浙江绍兴",c:"缙绅",j:"左都御史",av:"🧘",clan:"刘氏浙",gen:6,b:"蕺山学派创始人。一生弹劾过魏忠贤温体仁崇祯皇帝。每次上完疏把铺盖打好准备坐牢。弟子劝他别这样他说不说真话当什么言官。",fam:[]},
+  {id:"JS009",n:"孙承宗",age:66,g:"男",l:"北直隶高阳",c:"缙绅",j:"兵部尚书督师",av:"🏹",clan:"孙氏",gen:5,b:"天启帝老师两次督师蓟辽。到辽东第一件事修城：九座城四十五座堡十二万顷屯田。崇祯十一年清军攻高阳率全家守城阖门殉国。",fam:[]},
+  {id:"JS010",n:"温体仁",age:55,g:"男",l:"浙江乌程",c:"缙绅",j:"内阁首辅",av:"🕯️",clan:"温氏",gen:5,b:"崇祯朝首辅八年不倒。绝活是皇帝面前一脸忠厚大臣面前一脸无辜。没人见过他发火。对手评价此人无毒胜有毒。",fam:[]},
+  {id:"JS011",n:"史可法",age:36,g:"男",l:"河南祥符",c:"缙绅",j:"南京兵部尚书",av:"🏰",clan:"史氏",gen:4,b:"崇祯元年进士督师江北。外有清军压境内有四镇跋扈。住在扬州城头破屋里每天睡两个时辰。幕僚劝保重他说等战事结束再睡。",fam:[]},
+  {id:"JS012",n:"李贽",age:72,g:"男",l:"福建泉州",c:"缙绅",j:"致仕知府",av:"✒️",clan:"李氏闽",gen:4,b:"做过姚安知府然后辞官做了职业思想家。批孔批假道学。万历三十年被逮入狱剃刀自刎。临死对狱卒说七十老翁何所求。",fam:[]},
+  {id:"JS013",n:"左光斗",age:48,g:"男",l:"南直隶桐城",c:"缙绅",j:"佥都御史",av:"📝",clan:"左氏",gen:5,b:"杨涟最好的战友。两人在朝房见面最多的地方是诏狱。史可法是他最得意门生——狱中指自己被打烂的膝盖说：国家糜烂至此老夫已矣汝复轻身而昧大义天下事谁可支柱者？",fam:[]},
+  {id:"JS014",n:"徐光启",age:60,g:"男",l:"南直隶上海",c:"缙绅",j:"礼部尚书",av:"🔭",clan:"徐氏沪",gen:4,b:"中国最早的天主教徒之一，与利玛窦合译几何原本。官至礼部尚书但最骄傲的不是官位是他引进的番薯和玉米——这些作物将在明末养活无数饥民。",fam:[]},
+  {id:"SS001",n:"王有田",age:55,g:"男",l:"南直隶松江",c:"庶民地主",j:"田主",av:"🌾",clan:"王氏松",gen:4,b:"松江府三百亩水田的地主。无权无势赋税比隔壁张举人多三倍。族亲劝捐监生四百两够买二十亩上等田。他还是决定种地。",fam:[{t:"SS005",r:"远房堂兄"}]},
+  {id:"SS002",n:"林鸿运",age:48,g:"男",l:"福建泉州",c:"庶民地主",j:"蔗园主",av:"🌿",clan:"林氏闽",gen:4,b:"泉州城外三百亩甘蔗园主人。榨季雇两百短工蔗糖经海商卖到日本和吕宋。没读过几本书但算盘比府学先生快。最大遗憾四个儿子没一个中秀才。",fam:[]},
+  {id:"SS003",n:"周守成",age:43,g:"男",l:"湖广汉阳",c:"庶民地主",j:"田主",av:"🏠",clan:"周氏汉",gen:3,b:"承父业管汉阳城外两百亩稻田。父亲把田产挂在举人名下省赋税。张居正丈量土地那年他整夜睡不着。",fam:[]},
+  {id:"SS004",n:"方蕙娘",age:36,g:"女",l:"南直隶苏州",c:"庶民地主",j:"蚕桑女主",av:"🧵",clan:"方氏",gen:4,b:"丈夫早逝独自打理苏州城外一百五十亩桑田和蚕房。织造局每年订生丝价钱压得低但从不拖欠。镇上当面叫方娘子背后叫铁娘子。",fam:[]},
+  {id:"SS005",n:"王有德",age:60,g:"男",l:"南直隶松江",c:"庶民地主",j:"田主兼米商",av:"🌾",clan:"王氏松",gen:4,b:"王有田的远房堂兄。多一百亩田还开一家米铺。有田每年谷子经他手卖到苏州。二十年来没吵过架。有德常说亲兄弟明算账。",fam:[{t:"SS001",r:"远房堂弟"}]},
+  {id:"ZG001",n:"李二牛",age:35,g:"男",l:"北直隶保定",c:"自耕农",j:"农户",av:"🐂",clan:"李氏保",gen:3,b:"清苑县自耕农祖传十五亩旱地。好年景一亩打八斗缴一斗税留七斗吃。去年大旱只收四斗里长说皇粮减不得。他把牛卖了今年自己拉犁。",fam:[{t:"ZG005",r:"邻居"}]},
+  {id:"ZG002",n:"陈阿四",age:28,g:"男",l:"江西吉安",c:"自耕农",j:"农户",av:"🪵",clan:"陈氏吉",gen:4,b:"庐陵县半农半樵。十亩山田种稻农闲砍柴卖到城里。县里加派辽饷每亩多收三厘银他每天多走十里路。",fam:[]},
+  {id:"ZG003",n:"张老三",age:50,g:"男",l:"山东济南",c:"自耕农",j:"农户",av:"🌽",clan:"张氏鲁",gen:3,b:"历城县老农二十亩地种麦和豆。三个儿子有两个被拉了军户大儿子去了辽东再没回来。每年清明在地头烧纸——不是上坟儿子没有坟。",fam:[{t:"ZG004",r:"同村"}]},
+  {id:"ZG004",n:"吴翠莲",age:31,g:"女",l:"南直隶徽州",c:"自耕农",j:"农户",av:"🧺",clan:"吴氏歙",gen:4,b:"歙县山地农户。丈夫去杭州做茶商三年寄回两封信和五两银。她一人种八亩山地带两个孩子养两头猪。婆婆中风瘫在床上她把粥熬得比自己的还稠。",fam:[{t:"ZG003",r:"同村"}]},
+  {id:"ZG005",n:"赵大",age:45,g:"男",l:"北直隶保定",c:"自耕农",j:"农户",av:"🏡",clan:"赵氏保",gen:3,b:"李二牛的邻居。两家地只隔一条田埂。二牛卖牛那天他看见了没说什么第二天牵自己的牛帮二牛犁了五亩地。二牛说记着这份情赵大说不用记——你家的牛也没少帮我犁过。",fam:[{t:"ZG001",r:"邻居"}]},
+  {id:"DN001",n:"刘大柱",age:42,g:"男",l:"南直隶苏州",c:"佃农",j:"佃户",av:"🪴",clan:"刘氏苏",gen:3,b:"吴县佃农租种王举人家五十亩水田地租五成。好年景交完租剩二十石吃完赋税几乎不剩。欠东家十五两银利滚利没个头。",fam:[{t:"DN003",r:"同乡佃友"}]},
+  {id:"DN002",n:"赵狗剩",age:24,g:"男",l:"河南开封",c:"佃农",j:"逃荒者",av:"🌱",clan:"赵氏汴",gen:3,b:"祥符县佃农。去年黄河决口地全淹了李乡绅说租子照交。他连夜带妻儿往西逃荒现在洛阳城外给人打短工。",fam:[]},
+  {id:"DN003",n:"黄老三",age:50,g:"男",l:"南直隶苏州",c:"佃农",j:"佃户",av:"🌿",clan:"黄氏苏",gen:3,b:"和刘大柱同村也租王举人家的田。但他是王举人家的远房亲戚拐了八道弯。靠着这层关系地租四成五比大柱少半成。就这半成让他家过年能吃上一顿肉。",fam:[{t:"DN001",r:"同乡佃友"}]},
+  {id:"DN004",n:"吕二",age:33,g:"男",l:"陕西西安",c:"佃农",j:"佃户",av:"🪨",clan:"吕氏陕",gen:3,b:"渭南县佃农租赵乡绅三十亩旱地十年没攒下一两银。儿子八岁给赵乡绅放羊抵一口粮。最大愿望是儿子不要再当佃农。",fam:[]},
+  {id:"GN001",n:"孙大",age:29,g:"男",l:"南直隶松江",c:"雇农",j:"长工",av:"🧹",clan:"孙氏松",gen:3,b:"松江府长工。没自己地连佃户都算不上。给王有田扛活管吃管住一年三两银。有牙行招人去南洋开荒他没去——凑不够盘缠。",fam:[]},
+  {id:"GN002",n:"许二狗",age:20,g:"男",l:"山东济南",c:"雇农",j:"短工",av:"🪣",clan:"许氏鲁",gen:2,b:"济南府短工。农忙扛活农闲城门口蹲着等活。一天扛十捆柴走十里路挣十个铜板够买三斤米。年龄十六看起来像二十六手上全是茧脚上全是裂。",fam:[]},
+  {id:"GN003",n:"陈老五",age:55,g:"男",l:"河南开封",c:"雇农",j:"流民",av:"🏕️",clan:"陈氏汴",gen:3,b:"崇祯年间从陕西逃荒来。年轻时老家有十亩地旱灾蝗灾后地卖了老婆死了。现在黄河岸边拉纤一天挣一顿饭。他不抱怨——见过太多连饭都吃不上的人。",fam:[]},
+  {id:"SG001",n:"程大年",age:46,g:"男",l:"南直隶徽州",c:"商人",j:"徽商盐商",av:"🧂",clan:"程氏徽",gen:4,b:"歙县程氏第三代盐商。手握两淮盐引八千道从扬州做到汉口。经商信条以诚待人以信接物以义取利。前提是官场银子先打点到位。",fam:[{t:"SP001",r:"家主"}]},
+  {id:"SG002",n:"乔世昌",age:52,g:"男",l:"山西平遥",c:"商人",j:"晋商票号东家",av:"💰",clan:"乔氏",gen:5,b:"平遥乔家当家人。先做边商往九边运粮换盐引发家如今开了日升昌。最怕的不是赔本是官府借钱。",fam:[]},
+  {id:"SG003",n:"林四海",age:38,g:"男",l:"福建漳州",c:"商人",j:"闽商海商",av:"⛵",clan:"林氏漳",gen:3,b:"月港海商。隆庆开关后买大福船跑日本和吕宋运出生丝瓷器运回白银。见过海上暴风雨倭寇的刀西班牙人用整箱白银换一船生丝。",fam:[]},
+  {id:"SG004",n:"谭五",age:35,g:"男",l:"广东广州",c:"商人",j:"粤商坐贾",av:"🏪",clan:"谭氏粤",gen:3,b:"广州城南门坐贾。杂货铺卖苏杭绸缎景德瓷器佛山铁锅南洋胡椒。本钱岳父借的五十两翻了十倍。最近打听能不能把货卖到澳门。",fam:[]},
+  {id:"SG005",n:"马六",age:29,g:"男",l:"陕西泾阳",c:"商人",j:"行商",av:"🐫",clan:"马氏陕",gen:4,b:"泾阳行商。赶骆驼队走西口收棉花茶叶运兰州换皮毛药材再去西宁换马匹。一趟大半年。愿望是攒够钱在泾阳开铺子不再跑长途。",fam:[]},
+  {id:"SG006",n:"沈三娘",age:33,g:"女",l:"南直隶苏州",c:"商人",j:"绸缎铺老板",av:"👘",clan:"沈氏苏",gen:4,b:"山塘街绸缎铺老板娘。认得苏州一半官太太富家小姐知道谁家今年嫁女儿谁家做寿衣。嘴严手快账目清半个山塘街都叫三姐。",fam:[]},
+  {id:"SG007",n:"周文显",age:44,g:"男",l:"江西景德镇",c:"商人",j:"瓷商",av:"🏺",clan:"周氏景",gen:4,b:"景德镇瓷商两座民窑专做青花。每年开窑三次每次一千多件最远卖到波斯。万历二十年外销单越来越多干脆请画工画阿拉伯文。他说不信他们的教但信他们的银子。",fam:[{t:"GJ001",r:"生意伙伴"}]},
+  {id:"SG008",n:"沈一贯之",age:50,g:"男",l:"浙江鄞县",c:"商人",j:"海商",av:"🚢",clan:"沈氏浙",gen:6,b:"沈一贯的族弟。与族兄走了完全不同的路——不做官做生意。从宁波港出发走对日贸易。每年过年给沈一贯送一箱长崎干贝沈一贯回两个字：慎之。",fam:[{t:"JS001",r:"族兄"}]},
+  {id:"SG009",n:"汪五峰",age:40,g:"男",l:"南直隶徽州",c:"商人",j:"典当商",av:"🏦",clan:"汪氏徽",gen:4,b:"徽商典当世家。南京扬州杭州开了十八家当铺但最值钱的资产是脑子里的古籍善本目录。哪个破落士绅家藏了什么孤本他比对方自己还清楚。当铺是幌子真正的生意是文化掮客。",fam:[]},
+  {id:"GJ001",n:"何九",age:40,g:"男",l:"江西景德镇",c:"工匠",j:"青花画师",av:"🎨",clan:"何氏景",gen:6,b:"御窑厂瓷工专画青花。从洪武入匠籍六代画瓷。画的缠枝纹连督陶太监都挑不出毛病。但匠籍如金箍——世代为匠不得科举。儿子比他画得好也只能画瓷器。",fam:[{t:"SG007",r:"生意伙伴"},{t:"GJ006",r:"表亲"}]},
+  {id:"GJ002",n:"罗巧手",age:36,g:"女",l:"南直隶苏州",c:"工匠",j:"织女",av:"🧶",clan:"罗氏苏",gen:4,b:"织造局织女。十二岁上机一天织六尺云锦。完不成定额扣工食超额没有奖励。最拿手织金妆花缎——据说她织出来的云纹像真的在流动。",fam:[]},
+  {id:"GJ003",n:"铁牛",age:45,g:"男",l:"广东佛山",c:"工匠",j:"铁匠",av:"🔨",clan:"铁氏",gen:3,b:"佛山铁匠。打的广锅薄而光滑煮饭不焦不糊远销南洋。雇八个徒弟一天出二十口锅。不识字但记得所有主顾的名字和锅的尺寸。他说锅自己会说话。",fam:[]},
+  {id:"GJ004",n:"鲁大成",age:55,g:"男",l:"北京",c:"工匠",j:"木匠",av:"🪚",clan:"鲁氏京",gen:4,b:"京城木匠专做硬木家具。紫檀黄花梨在他手里服服帖帖。以银代役让他自由了三年然后修三大殿一纸文书又把所有匠户征调回京。自由是一道圣旨的长度。",fam:[]},
+  {id:"GJ005",n:"苏小妹",age:26,g:"女",l:"浙江杭州",c:"工匠",j:"绣娘",av:"🪡",clan:"苏氏杭",gen:3,b:"杭州绣娘专绣顾绣。绣品卖三两银是普通绣娘三倍。给知府夫人绣了一堂屏风转赠到南京侍郎府自此名声在江南官太太圈传开。",fam:[]},
+  {id:"GJ006",n:"何七",age:35,g:"男",l:"江西景德镇",c:"工匠",j:"窑工",av:"🔥",clan:"何氏景",gen:6,b:"何九表弟在周文显民窑当烧窑师傅。没何九的画技但有一项绝活——看火。窑里温度用眼睛就能估到上下不过二十度。民窑成品率比御窑高两成全靠这双眼睛。",fam:[{t:"GJ001",r:"表亲"}]},
+  {id:"GJ007",n:"傅老六",age:42,g:"男",l:"南直隶苏州",c:"工匠",j:"织机匠",av:"⚙️",clan:"傅氏苏",gen:4,b:"苏州纺织业机匠——不织布修织布机。苏州几千台织机能修好最复杂提花机的不够十人。据说他凭声音就能听出哪根经线快断了。",fam:[]},
+  {id:"JH001",n:"王虎",age:38,g:"男",l:"北直隶蓟州",c:"军户",j:"卫所百户",av:"⚔️",clan:"王氏蓟",gen:5,b:"蓟州卫世袭百户。定额一百二十兵实到三十七。逃的逃死的名额被冒领空饷。每月给千户送二两孝敬不给下一个报逃亡的就是自己。",fam:[{t:"JH005",r:"上司"}]},
+  {id:"JH002",n:"刘铁",age:32,g:"男",l:"辽东广宁",c:"军户",j:"边军",av:"🛡️",clan:"刘氏辽",gen:6,b:"广宁卫军户五辈人都是军户。月粮一石经层层盘剥到手七斗。妻儿在屯田种杂粮勉强不饿死。萨尔浒之后开始数日子。",fam:[]},
+  {id:"JH003",n:"赵胜",age:25,g:"男",l:"浙江义乌",c:"军户",j:"戚家军旧部",av:"🏯",clan:"赵氏义",gen:4,b:"戚继光义乌招兵那年十七岁。鸳鸯阵狼筅闭眼能使。戚继光死后台州营散了回义乌种田。每逢听到倭寇消息还是摸出压在箱底的戚家刀。",fam:[]},
+  {id:"JH004",n:"马二",age:22,g:"男",l:"陕西榆林",c:"军户",j:"逃兵",av:"🏃",clan:"马氏榆",gen:5,b:"榆林卫逃兵。父亲是军户他是军户儿子生下来也是军户。去年冬天没吃的趁夜翻营墙往南跑藏在西安破庙里给人挑水扛活半夜听到马蹄声还是会惊醒。",fam:[]},
+  {id:"JH005",n:"李勇",age:26,g:"男",l:"北直隶蓟州",c:"军户",j:"小旗",av:"🗡️",clan:"李氏蓟",gen:5,b:"王虎手下小旗管十个人实到三个。月粮被王虎克扣一斗但不恨王虎——因为王虎的月粮也被千户克扣。这套吃人的规则里每层都在吃下一层他被吃也吃人。",fam:[{t:"JH001",r:"下属"}]},
+  {id:"ZH001",n:"曹老海",age:48,g:"男",l:"南直隶淮安",c:"灶户",j:"盐丁",av:"🧂",clan:"曹氏淮",gen:5,b:"两淮盐场灶户世代煮盐灶火没熄过。官价每斤两文市价十文。完不成盐课挨鞭子。不知道什么叫中间商赚差价只知道盐商住高宅大院他的草棚漏雨。",fam:[{t:"ZH003",r:"夫妻"}]},
+  {id:"ZH002",n:"范水生",age:34,g:"男",l:"山东莱州",c:"灶户",j:"盐丁",av:"🔥",clan:"范氏莱",gen:4,b:"山东盐场灶户。煮的盐白得像雪盐运使巡视时专门点过名。没用——灶户就是灶户儿子再聪明也考不了科举。私盐贩子出价是官价三倍他还在犹豫。",fam:[]},
+  {id:"ZH003",n:"曹赵氏",age:40,g:"女",l:"南直隶淮安",c:"灶户",j:"盐丁之妻",av:"👩‍🍳",clan:"曹氏淮",gen:5,b:"曹老海之妻。娘家也是灶户——盐场里没别的选择。灶户女人要帮着晒盐收盐打包手上茧和男人一样厚。她从来没用过自己煮出来的盐——灶户自己吃的盐是盐场挑剩的灰渣。",fam:[{t:"ZH001",r:"夫妻"}]},
+  {id:"XL001",n:"陆文墨",age:42,g:"男",l:"南直隶苏州",c:"胥吏",j:"府衙书吏",av:"📋",clan:"陆氏苏",gen:4,b:"苏州府衙积年老吏。不是官连从九品都不是但历任知府都离不开他。他知道苏州每一亩田的真正归属每一笔赋税的实际漏洞。新知府上任第一件事请他喝茶。铁打的吏流水的官。",fam:[]},
+  {id:"XL002",n:"郑麻子",age:35,g:"男",l:"河南开封",c:"胥吏",j:"县衙捕快",av:"⛓️",clan:"郑氏汴",gen:3,b:"祥符县捕快。名义缉盗实际帮知县收税——催税比抓贼来钱快每催十两自己提两钱。去年把催税的鞭子抽在一个交不起辽饷的老农身上。晚上回家洗了很久的手。",fam:[]},
+  {id:"XL003",n:"余师爷",age:50,g:"男",l:"浙江绍兴",c:"胥吏",j:"刑名幕友",av:"✍️",clan:"余氏绍",gen:4,b:"绍兴师爷专精刑名。哪个律条怎么用哪个案子怎么断比正牌推官还清楚。但不能做官——秀才考到四十岁放弃了。如今坐县太爷书房里县太爷判案前都先看他的批语。",fam:[]},
+  {id:"LP001",n:"柳如是",age:24,g:"女",l:"南直隶苏州",c:"乐户",j:"秦淮名妓",av:"🎭",clan:"柳氏",gen:2,b:"秦淮河最有名的女人。能诗善画小楷能让进士汗颜。但乐籍不能嫁良人为妻只能做妾。钱谦益花三千两替她赎身。改名换姓改不了别人看她的眼光。",fam:[]},
+  {id:"LP002",n:"小桃红",age:19,g:"女",l:"北京",c:"乐户",j:"教坊司乐女",av:"💃",clan:"刘氏罪",gen:2,b:"教坊司乐女罪臣之女。父亲获罪全家发入教坊司。学琵琶学唱曲学伺候人。老太监来听曲说她弹得不如宫里好掌班罚她跪了一夜。",fam:[]},
+  {id:"GH001",n:"堕民七",age:55,g:"男",l:"浙江绍兴",c:"丐户",j:"堕民",av:"🕯️",clan:"堕民无名",gen:6,b:"绍兴府堕民。祖上反抗朱元璋被罚世代为堕民。不准与良民通婚不准科举不准穿长衫。红白喜事吹唢呐。良民绕着他走。没人叫他的名字都叫他喂。",fam:[]},
+  {id:"DH001",n:"水生",age:30,g:"男",l:"广东广州",c:"疍户",j:"疍民",av:"🛶",clan:"疍户无名",gen:5,b:"珠江上疍民。世代住船上不准上岸。靠打鱼采珠为生。最怕两件事台风和官府采珠。岸上人看他眼神像看江里的鱼。",fam:[]},
+  {id:"SP001",n:"阿旺",age:27,g:"男",l:"南直隶徽州",c:"世仆",j:"程府家仆",av:"🙇",clan:"程氏徽",gen:5,b:"徽州程氏世仆五代为仆。按大明律与财物同可买卖可赠送。伺候程大少爷读书少爷背书他跟着背比少爷记得快。但少爷中举他牵马。他认命。",fam:[{t:"SG001",r:"家仆"}]},
+  {id:"LP003",n:"董小宛",age:20,g:"女",l:"南直隶苏州",c:"乐户",j:"秦淮名妓",av:"🌺",clan:"董氏",gen:2,b:"与柳如是齐名的秦淮佳丽。擅琴擅画更擅刺绣据说绣的蝴蝶放在花上蜜蜂都会来采。冒辟疆第一次见她时她刚病了一场面容憔悴但那双眼睛让他走不动路。赎身银三千两——和柳如是一个价。",fam:[]},
+  {id:"SD001",n:"慧明",age:65,g:"男",l:"浙江杭州",c:"僧侣",j:"灵隐寺住持",av:"🧘‍♂️",clan:"灵隐",gen:7,b:"灵隐寺住持修行四十余年。最忙不是法会是灾年施粥——寺里存粮养活半个杭州城饥民。化缘来的每一两银子都记在账簿上比户部还清楚。",fam:[]},
+  {id:"SD002",n:"玄真子",age:48,g:"男",l:"湖广武当",c:"道士",j:"武当山道士",av:"☯️",clan:"武当",gen:5,b:"武当山道士。嘉靖信道武当被修成皇家道场。他见过嘉靖在斋醮上虔诚焚香——躲了二十年不上朝的皇帝在神面前跪得比谁都端正。玄真子心里清楚皇帝拜的不是道是长生不老。",fam:[]},
+  {id:"SD003",n:"了尘",age:35,g:"男",l:"福建泉州",c:"僧侣",j:"海商寺僧",av:"🙏",clan:"开元",gen:4,b:"泉州开元寺僧人。不是化缘的是管账的。闽南海商出海前来捐香火钱求平安。了尘把银子记在账上放贷——利息比市面上低三成但从不催债。商人们说开元寺比钱庄可靠。",fam:[]},
+  {id:"TS001",n:"柳敬亭",age:48,g:"男",l:"南直隶泰州",c:"市井",j:"说书先生",av:"🎤",clan:"柳氏泰",gen:3,b:"江南没人不知道柳麻子。说三国让人觉得自己站在战场上，说水浒让人想冲上梁山。宁南侯左良玉请他到军中做幕僚——说书人成将军座上宾哪朝都是传奇。",fam:[]},
+  {id:"TS002",n:"李时珍",age:65,g:"男",l:"湖广蕲州",c:"市井",j:"郎中",av:"💊",clan:"李氏蕲",gen:4,b:"放弃太医院用二十七年走遍大半个中国。爬了无数山尝了几千种药。本草纲目收录1892种药物。不知道自己死后会被尊为药圣只想把每一味药搞清楚。",fam:[]},
+  {id:"TS003",n:"徐霞客",age:42,g:"男",l:"南直隶江阴",c:"士人",j:"旅行家",av:"🗺️",clan:"徐氏",gen:3,b:"富农之子不想种地不想做官。二十二岁开始三十年没停下。爬遍名山探了几百个溶洞沿长江追溯源头。他说大丈夫当朝碧海而暮苍梧当时只有一个念头再走远一点。",fam:[]},
+  {id:"TS004",n:"王翠翘",age:27,g:"女",l:"山东登州",c:"市井",j:"江湖艺人",av:"🎪",clan:"王氏登",gen:3,b:"杂技班子台柱子。走绳顶碗变戏法样样拿手。最拿手天女散花——在晃动绳索上边走边撒花瓣。有人说该进宫表演她笑笑：进了宫就再也出不来了。",fam:[]},
+  {id:"TS005",n:"宋应星",age:50,g:"男",l:"江西奉新",c:"士人",j:"举人",av:"📐",clan:"宋氏",gen:4,b:"考了五次进士没考上索性不考了。用赶考路费走遍大半中国矿山作坊和农田。写成天工开物——记录了中国古代所有核心工艺技术的奇书。他说这本书于功名进取毫不相关于是后世很多人不知道他。",fam:[]}
+];
+function fc(id){return CP.find(c=>c.id===id);}
+
+// 特约关系
+const SP=new Map();
+function ar(a,b,t,d,c){SP.set(a+'-'+b,{type:t,desc:d,closeness:c});SP.set(b+'-'+a,{type:t,desc:d,closeness:c});}
+// ===== 东林核心网 =====
+ar('JS002','JS004','政治盟友','顾宪成在东林书院讲学时，赵南星在朝堂上是其最坚定的呼应者。东林书院的每一句讲义，赵南星都能在邸报上找到对应的朝政。天涯咫尺，他们是同一场战争的两个战场指挥官。',9);
+ar('JS002','JS006','东林同道','杨涟视顾宪成为精神导师。他在应山的书斋里挂着一副东林书院对联的拓本。天启四年上二十四罪疏之前，他反复摩挲那张拓本，然后提起了笔。',8);
+ar('JS004','JS006','东林同僚','朝堂上并肩作战的战友。杨涟上疏前夜，在赵南星府中喝了最后一杯茶。赵南星什么也没说，只是把茶杯推到他面前。第二天，弹劾魏忠贤的奏疏递上去了。',8);
+ar('JS006','JS013','生死之交','杨涟和左光斗在诏狱见面的次数比朝房还多。两人隔着牢房铁栏对望。左光斗膝盖被打烂之后，是杨涟用破布条替他包扎的。后来狱卒告诉他们杨涟也要被处死了。左光斗说：你先走，我随后。',10);
+ar('JS008','JS006','道义之交','刘宗周一生敬重的人不多，杨涟是排在最前面的那个。杨涟被害后，刘宗周三次上疏请求为其昭雪。崇祯问他为何为一个死人如此执着，他说臣不是在为一个死人说话。',8);
+ar('JS013','JS011','座师门生','左光斗是史可法的座师。天启五年，左光斗在狱中指着自己被打烂的膝盖对前来探视的史可法说："国家糜烂至此，老夫已矣，汝复轻身而昧大义，天下事谁可支柱者？不速去，无俟奸人构陷，吾今即扑杀汝！"史可法哭着走了。这句话他记了一辈子。',10);
+// ===== 秦淮风月 =====
+ar('LP001','JS005','金风玉露','柳如是与钱谦益——秦淮河上最著名的一段情。钱谦益以匹嫡之礼迎娶乐籍出身的柳如是，满城哗然。新婚之夜他问她：你爱我什么？她说：我爱天下人都在骂你的时候你还是娶了我。他无言以对。',10);
+ar('LP001','LP003','秦淮旧识','同为秦淮八艳，柳如是和董小宛的交情可以追溯到十年前。那时她们都还不叫这个名字。柳如是曾对董小宛说：我们这样的人，能靠的只有自己。后来董小宛每每想起这句话，都觉得又冷又准。',7);
+// ===== 官商网络 =====
+ar('SG001','JS010','官商勾结','程大年的八千里盐引每年产出十万两白银的利润，其中约有一成以"规礼"的形式流入了温体仁的关系网。两人从未直接见面——程大年把钱交给中间人，中间人把钱交给温府管家，温府管家把钱放进箱子里。箱子满了就抬进库房。从来没有人点过数。',7);
+ar('SG001','SG009','徽商同道','同为徽商世家，程大年是盐业，汪五峰是典当。徽商内部的规矩是：不抢同乡的生意。每年徽州会馆的团拜宴上，两人坐在同一张桌子，互相敬酒，聊的只有家乡的茶和祠堂的香火。生意上的事，只字不提。',5);
+ar('SG002','SG005','晋商网络','乔世昌是日升昌的东家，马六是跑西口的行商。虽然地位悬殊，但马六驼队上的皮毛和药材，有一部分最终会进入乔世昌的商号。晋商的规矩是"避亲举乡"——马六虽然只是个小行商，但他是平遥人，这就够了。',4);
+// ===== 主仆 =====
+ar('SP001','SG001','主仆','阿旺是程家的世仆，五代了。他的祖父伺候程大年的祖父，他的父亲伺候程大年的父亲。程大年上私塾时是阿旺牵的马，程大年在中进士那批盐引上签字时阿旺在门外磨墨。阿旺背下了少爷读过的每一本书——但他永远不能去考。',7);
+// ===== 旧识与底层 =====
+ar('JH003','SS001','旧识','戚继光死后台州营散伙，赵胜流落到松江府。王有田的田庄收留了他一个秋天——收稻子的时候少个壮劳力。赵胜干活不要命，王有田看在眼里给了双倍工钱。赵胜走的时候把戚家刀留在了田庄，说太重了不想带了。王有田一直替他收着。',3);
+ar('SG003','DH001','海上谋生','林四海的福船在珠江口补给淡水时需要一个引水人。水生在自家小艇上远远地打了个手势——他认得珠江水下的每一块暗礁。林四海给了他三钱银子。水生把银子咬了一口然后藏进了船板夹层。这是他这辈子收过最大的单笔银子。',3);
+ar('TS001','SG007','茶馆故交','柳敬亭在景德镇说书时周文显是常客。柳麻子说《三国》说到关云长败走麦城那一回，周文显听得入了神，散场后请柳麻子喝了一壶黄山毛峰。柳敬亭问他做什么营生，周文显说卖瓷器的。柳敬亭说那你就是关公——过五关斩六将。周文显笑了：我这个关公没有青龙偃月刀，只有青花瓷。',4);
+// ===== 军政 =====
+ar('JS009','JH001','督师与边将','孙承宗督师蓟辽时，王虎的蓟州卫归其节制。王虎远远地见过孙督师一面——隔着三千人的军阵。他只看到了一个老头儿骑在马上，背挺得笔直。后来他听人说那个老头儿修了九座城、四十五座堡。王虎心想：要是每个督师都像他，辽东早就打回来了。',3);
+ar('JH001','JH005','上下级','王虎是百户，李勇是他手下的小旗。定额一百二十兵实际上三十七人。李勇的月粮被王虎克扣了一斗。但李勇不恨王虎——因为他知道王虎的月粮也被千户克扣了两斗。这套吃人的规矩里每一层都在吃下一层，他们俩被同一套规矩吃着。',5);
+// ===== 商业搭档 =====
+ar('GJ001','SG007','窑厂搭档','何九画青花，周文显卖青花。十年搭档一个画一个卖。何九从来不问周文显把瓷器卖到了哪里，周文显也从来不看何九是怎么画的——他只管看成品。唯一一次争执是因为何九想给儿子请个教书先生，周文显说匠籍的孩子读什么书。何九一个星期没跟他说话。后来周文显托人送了一套四书五经到何九家。没有留名。',6);
+ar('GJ006','SG007','窑厂搭档','何七是周文显手下最好的烧窑师傅。他的眼睛就是温度计——窑火什么颜色对应什么温度，他瞥一眼就知道。每逢开窑周文显多封二两银子的红包，何七从不当着别人的面拆。他知道别的窑工没有这个数。',5);
+ar('GJ001','GJ006','表亲','何九和何七是表兄弟，同在景德镇做瓷器。一个画一个烧，但何九在御窑厂吃皇粮，何七在民窑给商人干活。过年回祠堂祭祖时两人坐在一起喝酒，何九敬何七一杯说：你在外面比我自在。何七回敬一杯说：你在里面比我安稳。各有所求，各有所失。',6);
+// ===== 胥吏 =====
+ar('XL001','JS010','官场旧识','温体仁任乌程知县时，陆文墨已是苏州府衙的积年老吏。两人在省城的布政司衙门里碰过几次面——新知县来呈报户籍，老书吏来呈送黄册。后来温体仁入阁成了首辅，陆文墨还是那个书吏。铁打的吏，流水的官——这句话陆文墨在衙门口看了几十年。',2);
+ar('XL003','XL001','师爷与书吏','余师爷在绍兴给人做幕，陆文墨在苏州当书吏。两人隔了一省，但绍兴师爷的名声全江南的衙门都知道。陆文墨读过余师爷写的几份刑名批语，暗暗记下了对方的姓名。他虽然只是个书吏，但识货。',2);
+// ===== 同病相怜 =====
+ar('ZH001','ZH002','同病相怜','两淮盐场和山东盐场隔了八百里，但天下灶户的日子都一样。有一年盐运司互调盐册，曹老海的名字出现在了山东盐运使的案头。范水生后来听盐运司的书吏说起淮安有个曹老海——煮的盐跟他的一样白。两人从未谋面，但知道对方的灶火也在每天烧。',2);
+ar('DN001','DN003','同乡佃友','刘大柱和黄老三是同村的佃户，都租王举人家的田。黄老三靠着拐了八道弯的远房亲戚关系地租是四成五，刘大柱是五成。就这半成的差别是他每天多喝一碗粥的距离。两人在田埂上碰见还会打招呼，但心里那半成地租的账，谁也忘不了。',5);
+ar('ZG001','ZG005','邻居','李二牛和赵大家的地只隔一条田埂。二牛卖牛那年赵大没说什么，第二天牵自己的牛帮二牛犁了五亩地。二牛说记着这份情，赵大说不用记——你家的牛以前也没少帮我犁过。在北直隶的旱地上，邻居之间不算人情账。',6);
+// ===== 宗室 =====
+ar('ZS002','ZS003','族亲','同为太祖后裔。朱载堉是九世孙，放弃了王位去搞音律——中国历史上第一个平民化的宗室。朱识𬭎是十一世孙，连放弃的资格都没有，他只是个奉国中尉。两人从未谋面，但朱载堉的《乐律全书》出版时朱识𬭎买了一本。倒不是看得懂，只是想看看这个离经叛道的宗亲到底写了些什么。',1);
+ar('ZS001','ZS004','叔侄','福王朱常洵是万历皇帝的第三子，信王朱由检是万历皇帝的孙子。按辈分朱由检该叫朱常洵一声三叔。国本之争争了十五年，争的就是朱常洵能不能当太子。他没当上，朱由检的哥哥当了。如今朱由检看着哥哥的江山被魏忠贤啃噬——他偶尔想：如果当年赢的是三叔，现在坐在那把椅子上的人会不会不一样。',3);
+// ===== 各种补充关系 =====
+ar('SS001','SS005','堂兄弟','王有田和王有德是松江王氏的远房堂兄弟。有田种地，有德卖米。有田的谷子每年经有德的手卖出——价钱公道，账单清楚，二十年来没红过一次脸。有德常说：亲兄弟明算账。有田说：明算账还是亲兄弟。',7);
+ar('SS004','SG006','生意伙伴','方蕙娘的蚕桑场每年出的生丝，有一部分卖给山塘街沈三娘的绸缎铺。两个女人都是寡妇，都在苏州商场上各自撑着一个家。她们的交易从来不需要契书——苏州的寡妇之间有一种天然的信任。方蕙娘说：三姐说收就不会赖账。沈三娘说：娘子说好就是好。',5);
+ar('SG003','SG004','海商网络','林四海从月港跑日本，谭五在广州开杂货铺。谭五店里的南洋胡椒有一部分就是经林四海的手从吕宋运回来的——中间过了至少三道牙行。两人从未直接交易，但他们卖出去的货和收回来的银子上沾着同一条船的海水。',3);
+ar('GJ002','GJ007','织坊同行','罗巧手在织造局织云锦，傅老六在民间维修织机。织造局的提花机偶尔出故障也会请外面的高手来看。傅老六去过织造局两次，第一次修好了三台织机，第二次他看了一眼罗巧手织的云锦，说：你的经线比旁人多六十根。罗巧手愣了一下——这台机器的秘密只有她自己知道。',3);
+ar('TS002','JS014','科学同道','李时珍编《本草纲目》，徐光启引进了番薯和玉米。一个是药学，一个是农学——两人从未相遇，但他们在做同一件事：用自己的方式让大明的百姓多活一口人。李时珍不知道番薯是什么，徐光启没读过《本草纲目》，但他们都会在深夜点着同一盏油灯写着同一个字：生。',2);
+
+function queryRelationship(a,b){
+  if(!a||!b)return null;
+  if(a.id===b.id)return{charA:a.n,charB:b.n,relations:[{type:'自己',desc:'这是你自己。',closeness:10}],totalCloseness:10,story:''};
+  const rels=[];const sk=a.id+'-'+b.id;
+  if(SP.has(sk)){const sr=SP.get(sk);rels.push({type:sr.type,desc:sr.desc,closeness:sr.closeness});}
+  if(a.fam)a.fam.forEach(f=>{if(f.t===b.id&&!rels.find(r=>r.type===f.r))rels.push({type:f.r,desc:a.clan+'中'+f.r,closeness:f.r.includes('妻')||f.r.includes('子')?10:7});});
+  if(b.fam)b.fam.forEach(f=>{if(f.t===a.id&&!rels.find(r=>r.type===f.r))rels.push({type:f.r,desc:b.clan+'中'+f.r,closeness:f.r.includes('妻')||f.r.includes('子')?10:7});});
+  if(a.clan===b.clan&&a.clan!=='疍户无名'&&a.clan!=='堕民无名'&&!rels.find(r=>r.type.includes('宗亲')||r.type.includes('族'))){
+    const gd=Math.abs((a.gen||1)-(b.gen||1));
+    if(gd===0)rels.push({type:'同辈宗亲',desc:a.clan+'同辈族人',closeness:6});
+    else if(gd===1)rels.push({type:'叔侄辈',desc:a.clan+'叔侄辈分',closeness:7});
+    else rels.push({type:'远房宗亲',desc:a.clan+'远房族人',closeness:4});
+  }
+  if(a.l===b.l&&!rels.find(r=>r.type==='同乡'))rels.push({type:'同乡',desc:'同为'+a.l+'人氏',closeness:5});
+  else{const pA=a.l.replace(/府.*|县.*|州.*/,'').trim(),pB=b.l.replace(/府.*|县.*|州.*/,'').trim();if(pA===pB&&!rels.find(r=>r.type==='同省乡党'))rels.push({type:'同省乡党',desc:'同为'+pA+'人',closeness:3});}
+  if(a.c===b.c&&['缙绅','宗室','勋戚'].includes(a.c)&&!rels.find(r=>r.type==='同朝为官'))rels.push({type:'同朝为官',desc:'同在官场',closeness:3});
+  if(a.c==='商人'&&b.c==='商人'&&!rels.find(r=>r.type==='商场相识'))rels.push({type:'商场相识',desc:'在商路上打过照面',closeness:3});
+  if(a.c==='工匠'&&b.c==='工匠'&&!rels.find(r=>r.type==='同行'))rels.push({type:'同行',desc:'同为手艺人',closeness:3});
+  if((a.c==='庶民地主'||a.c==='缙绅')&&b.c==='佃农'&&!rels.find(r=>r.type==='东佃关系'))rels.push({type:'东佃关系',desc:'同在一方水土',closeness:2});
+  if((b.c==='庶民地主'||b.c==='缙绅')&&a.c==='佃农'&&!rels.find(r=>r.type==='东佃关系'))rels.push({type:'东佃关系',desc:'同在一方水土',closeness:2});
+  if(a.c==='商人'&&b.c==='缙绅'&&!rels.find(r=>r.type==='官商往来'))rels.push({type:'官商往来',desc:'生意需要打点官府',closeness:2});
+  if(b.c==='商人'&&a.c==='缙绅'&&!rels.find(r=>r.type==='官商往来'))rels.push({type:'官商往来',desc:'生意需要打点官府',closeness:2});
+  if(a.c==='军户'&&b.c==='军户'&&!rels.find(r=>r.type==='同卫袍泽'))rels.push({type:'同卫袍泽',desc:'同在边关服役',closeness:5});
+  const fr=rels.length>0?rels:[{type:'暂无交集',desc:'仿佛生活在不同世界里。',closeness:0}];
+  const tc=fr.reduce((s,r)=>s+(r.closeness||0),0);
+  let story='';
+  if(tc>=9)story='命运中很深的一笔。两个人的生命紧紧纠缠在一起。';
+  else if(tc>=6)story='他们的人生有过不少交集。在关键时刻对方的身影就在不远处。';
+  else if(tc>=3)story='生活在同一时代，有过一面之缘或些许交集。这点缘分已算难得。';
+  else if(tc>=1)story='仿佛两条平行线各自在命运里奔波。但大明这张关系网总会在不经意处将两人牵在一起。';
+  else story='一个在北方风沙中一个在南方烟雨里。命运尚未让他们相遇——但在这张遍及两京十三省的黄册网里，任何两个人都可能突然产生交集。';
+  return{charA:a.n,charB:b.n,relations:fr,totalCloseness:Math.min(tc,10),story};
+}
+
+// ===== 角色状态变更引擎 =====
+// 每次匹配可能触发正面或负面状态变化，基于明朝真实历史逻辑
+function generateStatusChange(myChar,otherChar,relData){
+  const tc=relData.totalCloseness;
+  const mainRel=relData.relations[0];
+  const myC=myChar.c, othC=otherChar.c;
+  const changes=[]; // [{text, impact: {fortune, danger, influence, freedom}, good:bool}]
+
+  // ---- 基础概率：亲密度越高越可能触发变化 ----
+  const baseChance=tc>=8?0.8:tc>=5?0.5:tc>=2?0.25:0.1;
+
+  // ========== 正面变化 ==========
+
+  // 商人遇到缙绅：获得保护/商机
+  if(myC==='商人'&&othC==='缙绅'&&Math.random()<baseChance){
+    changes.push({text:'在'+otherChar.n+'的引荐下，'+myChar.n+'拿到了一笔新生意。几箱货从运河运出去，回来的船上装着白花花的银子。当然，他也学会了给'+otherChar.n+'的门房塞银子的"规矩"。',impact:{fortune:2,influence:1},good:true});
+  }
+  // 佃农/雇农遇到缙绅或地主：获得庇护或减租
+  if((myC==='佃农'||myC==='雇农')&&(othC==='缙绅'||othC==='庶民地主')&&Math.random()<baseChance*0.7){
+    if(Math.random()<0.5){
+      changes.push({text:otherChar.n+'知道了'+myChar.n+'的处境。也许是一时恻隐，也许是另有所图——但无论如何，今年的地租少了半成。对佃农来说，半成意味着过年能吃上一顿肉。',impact:{fortune:1,freedom:1},good:true});
+    }else{
+      changes.push({text:otherChar.n+'家的管家在田庄里给'+myChar.n+'留了一份差事。管吃管住，月钱比扛活多了两钱银子。从雇农到半长工，这一步很小，但至少不用在城门口蹲着等活了。',impact:{fortune:1},good:true});
+    }
+  }
+
+  // 工匠遇到商人：手艺找到出路
+  if(myC==='工匠'&&othC==='商人'&&Math.random()<baseChance){
+    changes.push({text:otherChar.n+'看了'+myChar.n+'的手艺。几天后，一纸订单从商号送到了作坊。从此，'+myChar.n+'不再愁做出来的东西卖不掉——'+otherChar.n+'全收了。价钱公道。',impact:{fortune:2,freedom:1},good:true});
+  }
+
+  // 军户发现同袍：结伴
+  if(myC==='军户'&&othC==='军户'&&Math.random()<baseChance*0.8){
+    changes.push({text:'在卫所里，一个人的命轻得像一根草。但两个人的命绑在一起，至少能互相挡挡风。'+otherChar.n+'——从此以后，边墙上的夜不那么冷了。',impact:{fortune:1,danger:-1},good:true});
+  }
+
+  // 科举/官场：获得提携
+  if((mainRel.type==='师生'||mainRel.type.includes('东林')||mainRel.type.includes('政治'))&&Math.random()<baseChance*0.9){
+    changes.push({text:otherChar.n+'在关键时刻提了'+myChar.n+'的名字。仕途上，有时差的就是这轻轻一提。吏部的文书还没下来，但风声已经传开了。',impact:{influence:2,fortune:1},good:true});
+  }
+
+  // ========== 负面变化 ==========
+
+  // 逃兵遇到军户：危险暴露
+  if(myC==='军户'&&myChar.j.includes('逃')&&othC==='军户'&&tc>=3&&Math.random()<0.6){
+    changes.push({text:otherChar.n+'好像在卫所的逃兵名册上见过'+myChar.n+'的名字。没有去告发——至少现在没有。但这把刀悬在头顶，随时可能落下。晚上更难睡着了。',impact:{danger:3},good:false});
+  }
+
+  // 官员遇到政敌（对立关系）：被牵连
+  if(myC==='缙绅'&&othC==='缙绅'&&mainRel.type==='官商勾结'&&Math.random()<0.5){
+    changes.push({text:otherChar.n+'被弹劾了。弹劾疏里虽然没有点名'+myChar.n+'，但朝堂上的人都知道：他们是同一条线上的人。'+myChar.n+'连夜把所有相关书信都烧掉了。纸灰还没凉透。',impact:{danger:2,influence:-1},good:false});
+  }
+
+  // 商人遇到官商勾结：被迫交保护费
+  if(myC==='商人'&&(mainRel.type==='官商勾结')&&Math.random()<0.5){
+    changes.push({text:otherChar.n+'的胃口越来越大了。今年的"例银"翻了一倍。'+myChar.n+'没有反抗——在大明，跟官员讨价还价的商人最后都消失了。他把银子备好，心里默默加了一笔账。',impact:{fortune:-2,danger:1},good:false});
+  }
+
+  // 灶户接触私盐贩子相关：两难
+  if(myC==='灶户'&&othC==='商人'&&Math.random()<baseChance*0.6){
+    changes.push({text:otherChar.n+'提起了一个私盐贩子的名字。官价每斤两文，私盐贩子出六文。'+myChar.n+'知道这是犯法的——大明律写得清清楚楚。但他也知道，自己的草棚已经漏了三年雨了。',impact:{fortune:1,danger:2},good:false});
+  }
+
+  // 世仆/贱籍被良民发现
+  if((myC==='世仆'||myC==='丐户'||myC==='疍户'||myC==='乐户')&&(othC==='缙绅'||othC==='庶民地主')&&Math.random()<baseChance*0.6){
+    changes.push({text:otherChar.n+'知道了'+myChar.n+'的身份。'+(otherChar.g==='男'?'他':'她')+'什么都没说，但那道目光已经足够说明一切——在良民眼里，贱籍的人永远矮一头。',impact:{freedom:-1},good:false});
+  }
+
+  // 军户系统内部：被克扣更狠
+  if(myC==='军户'&&!myChar.j.includes('逃')&&othC==='军户'&&(othChar.j.includes('百户')||othChar.j.includes('小旗'))&&Math.random()<baseChance*0.5){
+    changes.push({text:'军中的规矩就是这样——上吃下，一层吃一层。'+otherChar.n+'的名单上多了一个要交"孝敬"的名字。不多，每月三钱银子。但三钱够买一斗米了。',impact:{fortune:-1,danger:1},good:false});
+  }
+
+  // 东林党人：危险增加
+  if(mainRel.type.includes('东林')&&Math.random()<0.4){
+    changes.push({text:'和东林党扯上关系的人，都把自己的铺盖打好了。诏狱的牢房永远不嫌多。'+otherChar.n+'的名字出现在了魏忠贤的名单上——离'+myChar.n+'的名字只有三行。',impact:{danger:3,influence:-1},good:false});
+  }
+
+  // ========== 中性/混合变化 ==========
+
+  // 偶然的善意
+  if(tc<=2&&Math.random()<0.3&&changes.length===0){
+    changes.push({text:'人与人之间的缘分有时就是这么轻。'+otherChar.n+'可能永远不知道，'+(otherChar.g==='男'?'他':'她')+'在某个不经意的瞬间说过的一句话，被'+myChar.n+'记了很久。好的那种。',impact:{fortune:0,influence:0},good:true});
+  }
+
+  return changes;
+}
+
+// 叙事变化（与v4相同的文本变化，但不再重复显示状态变动部分）
+function generateNarrative(myChar,otherChar,relData){
+  const tc=relData.totalCloseness;const mainRel=relData.relations[0];const myC=myChar.c,othC=otherChar.c;
+  const temps=[];
+  if(mainRel.type.includes('宗亲')||mainRel.type.includes('族')){
+    if(myC==='宗室')temps.push({t:'朱家的族谱太长。同一个祖先的血，流了十代以后还能认出来——这大概是朱元璋设计的这套制度里唯一不冰冷的东西。',m:tc>=7});
+    else temps.push({t:'他一直以为自己是家族里孤零零的一根枝。直到今天看见了'+otherChar.n+'。原来根还在，枝也还在。',m:tc>=7});
+  }
+  if(mainRel.type==='师生')temps.push({t:'座主与门生——科举制度下仅次于血亲的最强纽带。从此仕途不再是孤身一人。',m:true});
+  if(mainRel.type.includes('东林')||mainRel.type.includes('政治'))temps.push({t:'政治同盟在明朝从来不是请客吃饭。选择了某一种命运——前面是诏狱。',m:true});
+  if((myC==='佃农'||myC==='雇农')&&(othC==='缙绅'||othC==='宗室'))temps.push({t:'他这辈子见过最大的官是里长。今天知道了'+otherChar.n+'这个名字——原来高墙后面的人也有名字有来历。',m:tc>=5});
+  if((myC==='缙绅'||myC==='宗室')&&(othC==='佃农'||othC==='雇农'||othC==='灶户'))temps.push({t:'他从未认真想过'+(othC==='灶户'?'灶户':'佃农')+'的日子是什么样的。心里某根弦动了一下——但也只是一下。',m:tc>=7});
+  if(myC==='商人'&&othC==='缙绅')temps.push({t:'商人和官员之间有一条看不见的线。可以走近，不能越过。门后面是台阶还是深渊，要等推开才知道。',m:tc>=6});
+  if(myC==='军户'&&othC==='军户')temps.push({t:'卫所的兵最懂卫所的兵。他们不用见面就知道彼此的故事：月粮被克扣、儿子生下来就是军户。',m:tc>=5});
+  if(myC==='灶户'&&othC==='灶户')temps.push({t:'天下的灶户都是一个命。灶火不能熄——熄了就没了命。',m:tc>=5});
+  if((myC==='乐户'||myC==='丐户'||myC==='疍户'||myC==='世仆')&&(othC==='乐户'||othC==='丐户'||othC==='疍户'||othC==='世仆'))temps.push({t:'在良民眼里他们都"不是人"。但在贱籍的圈子里他们就是彼此的镜子。每一根丝线都系着同一个字：命。',m:true});
+  if(mainRel.type==='主仆'||mainRel.type==='家仆')temps.push({t:'世世代代。法律管不到的事是：他背下了少爷读过的每一本书。',m:true});
+  if(mainRel.type==='夫妻')temps.push({t:'婚姻在明朝不是两个人的事。但这么多年过下来，最值钱的嫁妆其实是这个人。',m:true});
+  if(mainRel.type==='生死之交')temps.push({t:'有些交情是在牢房里结的——隔着铁栏对望，什么话都不用说。',m:true});
+  if(mainRel.type==='金风玉露')temps.push({t:'秦淮河最著名的一段情。真正的自由从来不是银子能买的。',m:true});
+  if(mainRel.type.includes('搭档'))temps.push({t:'最好的合作不需要契书。十年下来比亲兄弟还清楚彼此的脾气。',m:tc>=5});
+  // 兜底：确保任何关系都至少有一条叙事
+  if(temps.length===0){
+    if(tc>=7)temps.push({t:'这个人出现在他的生命里，像一块投入静水的石子。涟漪什么时候散去他不知道，但此刻水面确实不一样了。',m:true});
+    else if(tc>=3)temps.push({t:'多认识一个人就像多推开了一扇窗。这个名字被收进了记忆里。也许明天就忘了，也许一辈子都记得。',m:false});
+    else if(tc>=1)temps.push({t:'他和'+otherChar.n+'之间只有一丝若有若无的联系。在这张遍及两京十三省的大网里，任何一丝联系都可能在某一天被风吹动。',m:false});
+    else temps.push({t:otherChar.n+'——一个完全陌生的名字。从阶层、地域到命运轨迹，两人之间几乎没有任何交集。但黄册就这么大——谁知道翻到下一页会遇见谁。',m:false});
+  }
+  const chosen=temps[Math.floor(Math.random()*temps.length)];
+  return{text:chosen.t,major:chosen.m,triggeredBy:otherChar.n,relationType:mainRel.type};
+}
+
+// ===== 渲染 =====
+function render(){const app=document.getElementById('app');if(S.screen==='title')renderTitle(app);else if(S.screen==='draw')renderDraw(app);else if(S.screen==='character'&&S.mc)renderCharacter(app);else renderTitle(app);}
+
+function renderTitle(app){
+  app.innerHTML=`<div class="title-screen"><div class="panel">
+    <div class="title-ornament">◆ ◆ ◆</div><div class="game-title">重生到明朝</div>
+    <div class="game-subtitle">—— 大明沙盒 · 命运如流 ——</div><div class="divider"></div>
+    <div class="game-desc">你是一张黄册上的一行字。<br>每一次相遇都可能推你一把——向上，或向下。<br><br><b>核心规则：</b><br>① 抽取概率按明朝真实阶层比例分配（自耕农+佃农占约42%）<br>② 将角色编码分享给其他玩家来匹配。<br>③ 匹配触发<u>状态变化</u>——累积到阈值即发生<u>阶层跃迁或滑落</u>。<br>④ 匹配的人选和<u>顺序</u>都会影响你的命运轨迹。有好事也有坏事。</div>
+    <button class="btn primary" onclick="startDraw()" style="font-size:20px;padding:16px 48px;">抽取角色</button>
+    ${S.drawn?'<div class="ht" style="color:var(--r);margin-top:12px;">⚠️ 你已有角色，重新抽取将清空全部进度</div>':''}
+    <div class="ht" style="margin-top:12px;">基于《明史》《明实录》《大明会典》及黄仁宇、何炳棣、陈宝良等研究</div>
+  </div></div>`;
+}
+
+// 阶层权重（基于明朝真实人口比例：约85%农业人口，军户约10%，其余5%）
+const CW={宗室:1,勋戚:1,缙绅:3,庶民地主:5,自耕农:20,佃农:22,雇农:12,商人:5,工匠:6,军户:10,灶户:3,胥吏:3,乐户:2,丐户:1,疍户:1,世仆:1,僧侣:2,道士:1,市井:2,士人:3};
+// 阶层跃迁路线图（基于明朝真实社会流动渠道）
+const MOBILITY={雇农:{up:'佃农',upFortune:6,upText:'攒够了第一笔佃租押金',down:'流民',downFortune:-6,downText:'流离失所，沦为流民'},佃农:{up:'自耕农',upFortune:8,upText:'终于攒够了买地的银子',down:'雇农',downFortune:-6,downText:'交不起租子被退佃，只能给人扛活'},自耕农:{up:'庶民地主',upFortune:8,upText:'田产日增，迈入地主之列',down:'佃农',downFortune:-7,downText:'天灾人祸，不得不卖地还债'},庶民地主:{up:'缙绅',upFortune:10,upText:'捐纳得官，跻身士绅之列',down:'自耕农',downFortune:-8,downText:'赋税苛重田产被兼并'},工匠:{up:'商人',upFortune:7,upText:'手艺打出名气，开了自己的作坊',down:'雇农',downFortune:-7,downText:'以银代役缴不起银子，被官府追回服役'},军户:{up:'缙绅',upFortune:10,upText:'军功卓著，升授武职',down:'雇农',downFortune:-7,downText:'卫所裁撤，逃亡沦为流民'},灶户:{up:'自耕农',upFortune:8,upText:'积攒够了银子脱了灶籍',down:'雇农',downFortune:-7,downText:'完不成盐课，灶火被扑灭'},乐户:{up:'市井',upFortune:8,upText:'得遇贵人赎身，脱了乐籍',down:'丐户',downFortune:-7,downText:'年老色衰被逐出教坊司'},丐户:{up:'雇农',upFortune:7,upText:'隐姓埋名到外乡谋生',down:null,downFortune:-10,downText:'被里甲驱逐，冻死路边'},疍户:{up:'雇农',upFortune:7,upText:'朝廷恩诏允许上岸居住',down:null,downFortune:-10,downText:'台风掀翻了渔船'},世仆:{up:'雇农',upFortune:9,upText:'主家开恩放免了世仆身份',down:null,downFortune:-10,downText:'被主家转卖他处'}};
+
+function startDraw(){
+  if(S.drawn){if(!confirm('重新开始将清空所有进度。确定吗？'))return;S.drawn=false;S.mc=null;S.kr=[];S.vc=[];S.qr=null;S.tf=[];S.status={fortune:0,danger:0,influence:0,freedom:0};S.originalClass='';S.classHistory=[];}
+  S.screen='draw';render();setTimeout(()=>{
+    // 加权随机抽取
+    const pool=[];CP.forEach(c=>{const w=CW[c.c]||3;for(let i=0;i<w;i++)pool.push(c);});
+    S.mc=pool[Math.floor(Math.random()*pool.length)];S.drawn=true;S.kr=[];S.vc=[];S.qr=null;S.tf=[];
+    S.status={fortune:0,danger:0,influence:0,freedom:0};S.originalClass=S.mc.c;S.classHistory=[];S.screen='character';render();
+  },1500);
+}
+
+function renderDraw(app){app.innerHTML=`<div class="panel" style="text-align:center;padding:60px 40px;"><div class="title-ornament" style="font-size:24px;">◆</div><h2 style="color:var(--i);letter-spacing:3px;margin:12px 0;">命运之轮正在转动</h2><div class="draw-lotus">抽</div><p style="color:var(--il);font-size:13px;margin-top:16px;">黄册浩瀚。你将翻开哪一页？</p></div>`;}
+
+function renderCharacter(app){
+  const c=S.mc;if(!c){renderTitle(app);return;}
+  const dc=S.vc.length,tc=CP.length-1;
+  const st=S.status;
+
+  // 四项状态值
+  const statusItems=[
+    {icon:'💰',label:'财富运势',val:st.fortune,cls:st.fortune>0?'positive':st.fortune<0?'negative':'neutral',suffix:st.fortune>0?'↑':st.fortune<0?'↓':''},
+    {icon:'⚠️',label:'危险程度',val:st.danger,cls:st.danger>0?'negative':st.danger<0?'positive':'neutral',suffix:st.danger>0?'↑':st.danger<0?'↓':''},
+    {icon:'🤝',label:'社会影响',val:st.influence,cls:st.influence>0?'positive':st.influence<0?'negative':'neutral',suffix:st.influence>0?'↑':st.influence<0?'↓':''},
+    {icon:'🕊️',label:'自由度',val:st.freedom,cls:st.freedom>0?'positive':st.freedom<0?'negative':'neutral',suffix:st.freedom>0?'↑':st.freedom<0?'↓':''},
+  ];
+
+  app.innerHTML=`
+  <div class="panel char-card">
+    <div class="char-avatar">${c.av||'👤'}</div>
+    <div class="char-name">${c.n}</div>
+    <div class="char-code">${c.id}</div>
+    <div class="char-code-hint">将此编码分享给其他玩家以匹配</div>
+    <div class="char-info-grid">
+      <div class="char-info-item"><span class="label">年龄</span><span class="value">${c.age}岁</span></div>
+      <div class="char-info-item"><span class="label">籍贯</span><span class="value">${c.l}</span></div>
+      <div class="char-info-item"><span class="label">阶层</span><span class="value">${c.c}${S.originalClass&&S.originalClass!==c.c?' <span style="font-size:10px;color:var(--il);">(原'+S.originalClass+')</span>':''}</span></div>
+      <div class="char-info-item"><span class="label">职业</span><span class="value">${c.j}</span></div>
+      <div class="char-info-item"><span class="label">宗族</span><span class="value">${c.clan||'——'}</span></div>
+      <div class="char-info-item"><span class="label">性别</span><span class="value">${c.g}</span></div>
+    </div>
+    <div class="char-bio">${c.b}</div>
+
+    ${S.tf.length>0?`<div class="status-panel">${statusItems.map(si=>`
+      <div class="status-item ${si.cls}">
+        <div class="s-icon">${si.icon}</div>
+        <div class="s-label">${si.label}</div>
+        <div class="s-value">${si.val>0?'+':''}${si.val} ${si.suffix}</div>
+      </div>`).join('')}</div>
+    `:''}
+
+    ${S.tf.length>0?S.tf.map(tf=>`
+      <div class="transformation${tf.major?' major':''}${tf.statusChange&&!tf.statusChange.good?' negative':''}">
+        <strong>${tf.statusChange?(tf.statusChange.good?'↗':'↘'):(tf.major?'⬥':'')}</strong> ${tf.text}
+        <div class="tf-meta">—— 因与 <strong>${tf.triggeredBy}</strong>（${tf.relationType}）相遇而触发
+        ${tf.statusChange?` <span class="status-change-tag ${tf.statusChange.good?'good':'bad'}">${tf.statusChange.good?'利好':'不利'}</span>`:''}
+        </div>
+        ${tf.statusChange?`<div class="tf-impact ${tf.statusChange.good?'good':'bad'}">${
+          Object.entries(tf.statusChange.impact).filter(([k,v])=>v!==0).map(([k,v])=>{
+            const names={fortune:'财富',danger:'危险',influence:'影响',freedom:'自由'};
+            return names[k]+(v>0?'+'+v:''+v);
+          }).join(' · ')
+        }</div>`:''}
+      </div>`).join(''):''}
+
+    ${S.tf.length>0?`<div class="tf-summary">已匹配${S.tf.length}人 · 角色状态已发生${S.tf.length}次变化`+(S.classHistory&&S.classHistory.length>0?' · 阶层轨迹：'+S.originalClass+S.classHistory.map(h=>(h.direction==='up'?' → ':' ⤓ ')+h.to).join(''):'')+`</div>`:''}
+
+    <div class="ws">
+      <div class="ws-item"><div class="num">${dc}</div><div class="lbl">已匹配</div></div>
+      <div class="ws-item"><div class="num">${tc-dc}</div><div class="lbl">未匹配</div></div>
+      <div class="ws-item"><div class="num">${S.kr.length}</div><div class="lbl">关系链接</div></div>
+    </div>
+
+    <div class="qa">
+      <h3 style="color:var(--i);margin-bottom:12px;letter-spacing:2px;">🔍 输入其他玩家的角色编码进行匹配</h3>
+      <div class="qa-flex">
+        <input type="text" id="query-code" placeholder="输入对方的角色编码..." maxlength="8">
+        <button class="btn small primary" onclick="doMatch()">匹配</button>
+      </div>
+      <p class="ht" style="margin-top:8px;">每一次匹配都可能改变你的角色状态——财富、危险、影响、自由，均可能发生变化。有好事也有坏事。</p>
+    </div>
+
+    ${S.qr?`<div class="qr"><h4>${S.qr.charA} ↔ ${S.qr.charB}</h4>
+      <div style="margin:8px 0;">${S.qr.relations.map(r=>'<span class="relation-tag'+(r.closeness>=8?' strong':'')+'">'+r.type+'</span>').join(' ')}</div>
+      <div class="cbar">亲密度：${'★'.repeat(Math.min(S.qr.totalCloseness,10))}${'☆'.repeat(Math.max(0,10-Math.min(S.qr.totalCloseness,10)))} (${S.qr.totalCloseness}/10)</div>
+      <ul class="rlist">${S.qr.relations.map(r=>'<li><strong>'+r.type+'</strong>：'+r.desc+'</li>').join('')}</ul>
+      <div class="sbox">📖 ${S.qr.story}</div>
+      <details class="char-lookup"><summary>查看 ${S.qr.charB} 的完整信息</summary><div class="content">${(()=>{const tb=CP.find(ch=>ch.n===S.qr.charB);return tb?'<strong>'+tb.n+'</strong> · '+tb.j+' · '+tb.l+' · '+tb.c+'<br><br>'+tb.b:'';})()}</div></details>
+    </div>`:''}
+
+    <div class="nb">
+      <button class="btn" onclick="resetGame()" style="font-size:13px;">⚠️ 重新开始</button>
+      <button class="btn" onclick="toggleTree()" ${S.kr.length===0?'disabled':''}>📜 族谱</button>
+      <button class="btn" onclick="toggleNetwork()" ${S.kr.length===0?'disabled':''}>🕸️ 关系网</button>
+    </div>
+    <div class="vis-container" id="tree-container" style="display:none;"><h3>📜 ${c.clan||c.n} 家族谱系</h3><svg id="family-tree-svg"></svg></div>
+    <div class="vis-container" id="network-container" style="display:none;"><h3>🕸️ 社会关系网</h3><svg id="network-svg"></svg></div>
+  </div>`;
+
+  if(document.getElementById('tree-container')?.style.display==='block')drawFamilyTree();
+  if(document.getElementById('network-container')?.style.display==='block')drawNetwork();
+}
+
+function doMatch(){
+  const input=document.getElementById('query-code');if(!input)return;
+  const code=input.value.trim().toUpperCase();if(!code)return;
+  const target=fc(code);
+  if(!target){S.qr={charA:S.mc.n,charB:'?',relations:[{type:'查无此人',desc:'黄册浩瀚，此名未录。',closeness:0}],totalCloseness:0,story:'查无此人。请核对编码。'};render();return;}
+  if(target.id===S.mc.id){S.qr={charA:S.mc.n,charB:S.mc.n,relations:[{type:'自己',desc:'这就是你。',closeness:10}],totalCloseness:10,story:'你不需要匹配自己。'};render();return;}
+
+  try{
+    const relData=queryRelationship(S.mc,target);
+    S.kr.push({charB:target.n,charId:target.id,relations:relData.relations,closeness:relData.totalCloseness});
+    if(!S.vc.find(v=>v.id===target.id))S.vc.push(target);
+
+    // 叙事变化（内置兜底，永不抛错）
+    const ntf=generateNarrative(S.mc,target,relData);
+    if(ntf)S.tf.push({...ntf});
+
+    // 状态变化
+    const statusChanges=generateStatusChange(S.mc,target,relData);
+    statusChanges.forEach(sc=>{
+      Object.entries(sc.impact).forEach(([k,v])=>{S.status[k]=(S.status[k]||0)+v;});
+      S.tf.push({text:sc.text,major:Math.abs(Object.values(sc.impact).reduce((a,b)=>a+Math.abs(b),0))>=2,triggeredBy:target.n,relationType:relData.relations[0]?.type||'相遇',statusChange:sc});
+    });
+
+    S.qr=relData;
+    const mobility=checkMobility();
+    if(mobility){
+      S.tf.push({text:mobility.up?'⚡ 阶层跃迁：'+mobility.text+'。从此他以【'+mobility.newClass+'】的身份继续在这张黄册上书写命运。':'💔 阶层滑落：'+mobility.text+'。命运翻了一页，他从【'+S.classHistory[S.classHistory.length-1].from+'】跌入了【'+mobility.newClass+'】。',major:true,triggeredBy:S.tf[S.tf.length-1]?.triggeredBy||'命运',relationType:'阶层变动',mobility:mobility});
+    }
+    render();
+  }catch(e){
+    console.error('匹配失败:',e);
+    S.qr={charA:S.mc.n,charB:target.n,relations:[{type:'黄册残页',desc:'关系查询时黄册出现残损。请尝试其他角色编码。',closeness:0}],totalCloseness:0,story:'黄册在此处破损了。换个名字继续翻阅吧。'};
+    S.kr.push({charB:target.n,charId:target.id,relations:[{type:'黄册残页',desc:'关系查询时黄册出现残损。',closeness:0}],closeness:0});
+    if(!S.vc.find(v=>v.id===target.id))S.vc.push(target);
+    render();
+  }
+}
+
+// 阶层跃迁检查
+function checkMobility(){
+  const c=S.mc; const st=S.status;
+  const routes=MOBILITY[c.c]; if(!routes)return null;
+  // 升级
+  if(routes.up&&st.fortune>=routes.upFortune){
+    S.classHistory.push({from:c.c,to:routes.up,text:routes.upText,direction:'up',triggeredBy:S.tf[S.tf.length-1]?.triggeredBy||'命运'});
+    c.c=routes.up;c.j=routes.up==='缙绅'?'新晋士绅':routes.up==='自耕农'?'自耕农':routes.up==='庶民地主'?'小地主':routes.up==='商人'?'作坊主':routes.up==='市井'?'自由人':routes.up==='佃农'?'佃农':routes.up==='雇农'?'雇工':c.j;
+    S.status.fortune=Math.max(0,S.status.fortune-6);
+    return{up:true,text:routes.upText,newClass:routes.up};
+  }
+  // 降级
+  if(routes.down&&st.fortune<=routes.downFortune){
+    S.classHistory.push({from:c.c,to:routes.down,text:routes.downText,direction:'down',triggeredBy:S.tf[S.tf.length-1]?.triggeredBy||'厄运'});
+    c.c=routes.down;c.j=routes.down==='流民'?'流民':routes.down==='雇农'?'短工':routes.down==='佃农'?'佃户':routes.down==='自耕农'?'农户':routes.down==='丐户'?'乞丐':c.j;
+    S.status.fortune=Math.min(0,S.status.fortune+6);
+    return{up:false,text:routes.downText,newClass:routes.down};
+  }
+  return null;
+}
+
+function resetGame(){if(confirm('确定重新开始吗？')){S.drawn=false;S.mc=null;S.kr=[];S.vc=[];S.qr=null;S.tf=[];S.status={fortune:0,danger:0,influence:0,freedom:0};S.originalClass='';S.classHistory=[];S.screen='title';render();}}
+
+// 可视化（族谱+关系网，与前版相同）
+function toggleTree(){const el=document.getElementById('tree-container');if(!el){render();return;}el.style.display=el.style.display==='block'?'none':'block';if(el.style.display==='block')drawFamilyTree();}
+function drawFamilyTree(){
+  const svg=document.getElementById('family-tree-svg');if(!svg)return;const mc=S.mc;
+  const allInTree=new Set();allInTree.add(mc.id);
+  const addFam=(ch,d)=>{if(d>3)return;if(ch.fam)ch.fam.forEach(f=>{const r=fc(f.t);if(r&&!allInTree.has(f.t)){allInTree.add(f.t);addFam(r,d+1);}});};
+  addFam(mc,0);CP.forEach(ch=>{if(ch.clan===mc.clan&&ch.id!==mc.id&&!allInTree.has(ch.id))allInTree.add(ch.id);});
+  const members=Array.from(allInTree).map(id=>fc(id)).filter(Boolean);const cols=Math.min(6,members.length);let html='';const cw=130,ch=65,gx=30,gy=40;
+  members.forEach((m,i)=>{const col=i%cols,row=Math.floor(i/cols),x=50+col*(cw+gx),y=30+row*(ch+gy),isSelf=m.id===mc.id;html+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="6" fill="${isSelf?'#8b2500':'#c9a96e'}" opacity="0.9"/><text x="${x+65}" y="${y+22}" text-anchor="middle" fill="${isSelf?'#faf6ed':'#2c2416'}" font-size="13">${m.n}</text><text x="${x+65}" y="${y+40}" text-anchor="middle" fill="${isSelf?'#e8dcc8':'#5c4c32'}" font-size="10">${m.j}</text><text x="${x+65}" y="${y+55}" text-anchor="middle" fill="${isSelf?'#e8dcc8':'#5c4c32'}" font-size="9">${m.l}</text>`;if(m.fam)m.fam.forEach(f=>{const ft=members.find(m2=>m2.id===f.t);if(ft){const fi=members.indexOf(ft),fcol=fi%cols,frow=Math.floor(fi/cols),fx=50+fcol*(cw+gx)+65,fy=30+frow*(ch+gy);html+=`<line x1="${x+65}" y1="${y}" x2="${fx}" y2="${fy+ch}" stroke="#8b2500" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${(x+fx)/2}" y="${(y+fy+ch)/2}" fill="#8b2500" font-size="10" text-anchor="middle">${f.r}</text>`;}});});
+  svg.setAttribute('viewBox',`0 0 900 ${Math.max(200,Math.ceil(members.length/cols)*(ch+gy)+60)}`);svg.innerHTML=html;
+}
+function toggleNetwork(){const el=document.getElementById('network-container');if(!el){render();return;}el.style.display=el.style.display==='block'?'none':'block';if(el.style.display==='block')drawNetwork();}
+function drawNetwork(){
+  const svg=document.getElementById('network-svg');if(!svg)return;const mc=S.mc;
+  if(S.kr.length===0){svg.innerHTML='<text x="450" y="250" text-anchor="middle" fill="#5c4c32" font-size="14">尚未匹配任何角色</text>';return;}
+  let html='';html+=`<circle cx="450" cy="250" r="32" fill="#8b2500" opacity="0.95"/><text x="450" y="246" text-anchor="middle" fill="#faf6ed" font-size="13">${mc.n}</text><text x="450" y="262" text-anchor="middle" fill="#e8dcc8" font-size="10">${mc.j}</text>`;
+  S.kr.forEach((kr,i)=>{const angle=(2*Math.PI*i)/S.kr.length-Math.PI/2,r=200,tx=450+r*Math.cos(angle),ty=250+r*Math.sin(angle),isClose=kr.closeness>=7,sw=Math.max(1.5,kr.closeness/4);html+=`<line x1="450" y1="250" x2="${tx}" y2="${ty}" stroke="${isClose?'#8b2500':'#c9a96e'}" stroke-width="${sw}" opacity="0.6"/>`;const mx=(450+tx)/2,my=(250+ty)/2,mr=kr.relations[0]?.type||'?';html+=`<text x="${mx}" y="${my-5}" text-anchor="middle" fill="${isClose?'#8b2500':'#5c4c32'}" font-size="10">${mr}</text><text x="${mx}" y="${my+10}" text-anchor="middle" fill="${isClose?'#8b2500':'#8b6914'}" font-size="9">${kr.closeness}/10</text>`;html+=`<circle cx="${tx}" cy="${ty}" r="24" fill="${isClose?'#c4412a':'#c9a96e'}" opacity="0.85"/><text x="${tx}" y="${ty+4}" text-anchor="middle" fill="${isClose?'#faf6ed':'#2c2416'}" font-size="11">${kr.charB}</text>`;});
+  svg.setAttribute('viewBox','0 0 900 500');svg.innerHTML=html;
+}
+render();
+</script>
+</body>
+</html>
